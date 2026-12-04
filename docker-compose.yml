@@ -1,0 +1,18 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      ANIMATEUR_TOKEN: ${ANIMATEUR_TOKEN:-animateur-secret}
+
+  client:
+    build: ./client
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      SERVER_URL: http://localhost:3001
+    depends_on:
+      - server
