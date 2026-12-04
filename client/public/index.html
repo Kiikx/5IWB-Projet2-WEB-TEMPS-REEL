@@ -9,6 +9,26 @@
 <body>
   <h1>Sondage en direct</h1>
   <p><a href="/animateur.html">Espace animateur</a></p>
+
+  <section id="connexion">
+    <h2>Connexion</h2>
+    <form id="form-pseudo">
+      <input id="pseudo" placeholder="Votre pseudo">
+      <button>Se connecter</button>
+    </form>
+    <p id="erreur-connexion" class="erreur"></p>
+  </section>
+
+  <section id="salon" class="cache">
+    <p>Connecté en tant que <strong id="moi"></strong></p>
+    <h2>Salles</h2>
+    <div id="salles"></div>
+    <p id="salle-courante">Aucune salle</p>
+    <p id="erreur-salle" class="erreur"></p>
+    <h3>Présents</h3>
+    <ul id="presents"></ul>
+  </section>
+
   <script src="/config.js"></script>
   <script src="http://localhost:3001/socket.io/socket.io.js"></script>
   <script src="/app.js"></script>

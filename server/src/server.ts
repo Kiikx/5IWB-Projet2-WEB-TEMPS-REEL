@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import { Server } from "socket.io";
+import type { ClientToServer, ServerToClient, SocketData } from "./events.js";
+import { registerParticipants } from "./participants.js";
 
 const app = express();
 app.use(cors());
@@ -13,13 +15,8 @@ app.get("/", (_req, res) => {
 const PORT = Number(process.env.PORT) || 3001;
 export const server = app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
 
-export const io = new Server(server, {
+export const io = new Server<ClientToServer, ServerToClient, Record<string, never>, SocketData>(server, {
   cors: { origin: "*" },
 });
 
-io.on("connection", (socket) => {
-  console.log("Connecté :", socket.id);
-  socket.on("disconnect", () => {
-    console.log("Parti :", socket.id);
-  });
-});
+registerParticipants(io);
