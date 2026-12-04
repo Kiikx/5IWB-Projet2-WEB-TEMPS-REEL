@@ -22,7 +22,9 @@ export function registerAnimateur(io: AppServer) {
         return ack({ ok: false, error });
       }
       const poll = createPoll(input);
-      ack({ ok: true, poll, results: resultsOf(poll) });
+      const state = { poll, results: resultsOf(poll) };
+      io.to(poll.room).emit("poll:opened", state);
+      ack({ ok: true, ...state });
     });
 
     socket.on("poll:close", (room, ack) => {
