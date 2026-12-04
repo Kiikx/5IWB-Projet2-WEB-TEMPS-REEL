@@ -62,3 +62,27 @@ Connexion avec `auth: { token: string }`. Refus via `connect_error` : `token ani
 
 Refus d'ouverture : `salle inconnue`, `la question est vide`, `il faut entre 2 et 4 choix`, `un choix est vide`, `deux choix sont identiques`, `un sondage est déjà ouvert dans cette salle`.
 Refus de clôture : `aucun sondage ouvert dans cette salle`.
+
+## Exigences
+
+| Exigence | État |
+|---|---|
+| F1. Pseudo contrôlé à la connexion, refus affiché | Terminé |
+| F2. 3 salles, une seule salle à la fois | Terminé |
+| F3. Liste des présents à jour | Terminé |
+| F4. Espace animateur protégé par token | Terminé |
+| F5. Ouverture d'un sondage avec confirmation ou refus motivé | Terminé |
+| F6. Clôture d'un sondage et résultats finaux | Terminé |
+| F7. Sondage reçu par la salle et par les arrivants | Terminé |
+| F8. Vote validé par le serveur avec réponse directe | Terminé |
+| F9. Résultats en direct pour la salle et l'animateur seulement | Terminé |
+| F10. Un vote par pseudo, même après reconnexion | Terminé |
+
+## Bonus
+
+| Bonus | État |
+|---|---|
+| B1. Retour automatique après coupure réseau | Non fait |
+| B2. Durée du sondage et temps restant | Non fait |
+| B3. Présents et votants par salle pour l'animateur | Non fait |
+| B4. Message privé de l'animateur à un participant | Non fait |
