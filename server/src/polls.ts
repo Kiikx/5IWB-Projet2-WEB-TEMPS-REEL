@@ -1,5 +1,5 @@
-import type { PollInput, Results } from "./events.js";
-import type { Poll, Vote } from "./types.js";
+import type { PollInput, Results, VoteInput } from "./events.js";
+import type { Participant, Poll, Vote } from "./types.js";
 import { ROOMS } from "./participants.js";
 
 const polls: Poll[] = [];
@@ -37,6 +37,30 @@ export function validatePoll(input: PollInput): string | null {
   }
   if (findOpenPoll(input.room)) {
     return "un sondage est déjà ouvert dans cette salle";
+  }
+  return null;
+}
+
+export function findPoll(id: Poll["id"]): Poll | undefined {
+  return polls.find((p) => p.id === id);
+}
+
+export function checkVote(participant: Participant, input: VoteInput): string | null {
+  const poll = input ? findPoll(input.pollId) : undefined;
+  if (!poll) {
+    return "sondage inconnu";
+  }
+  if (!poll.open) {
+    return "sondage clos";
+  }
+  if (!poll.choices.includes(input.choice)) {
+    return "choix inconnu";
+  }
+  if (participant.room !== poll.room) {
+    return "participant hors de la salle";
+  }
+  if (votes.some((v) => v.pollId === poll.id && v.pseudo === participant.pseudo)) {
+    return "vote déjà fait";
   }
   return null;
 }
