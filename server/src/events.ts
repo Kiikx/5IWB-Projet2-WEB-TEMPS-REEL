@@ -1,5 +1,5 @@
 import type { Server } from "socket.io";
-import type { Poll } from "./types.js";
+import type { Poll, Vote } from "./types.js";
 
 export type Reply = { ok: true } | { ok: false; error: string };
 
@@ -10,6 +10,8 @@ export type PollInput = {
   question: string;
   choices: string[];
 };
+
+export type VoteInput = Omit<Vote, "pseudo">;
 
 export type PollState = {
   poll: Poll;
@@ -22,13 +24,16 @@ export type ClientToServer = {
   "room:join": (room: string, ack: (reply: Reply) => void) => void;
   "poll:open": (input: PollInput, ack: (reply: PollReply) => void) => void;
   "poll:close": (room: string, ack: (reply: PollReply) => void) => void;
+  vote: (input: VoteInput, ack: (reply: Reply) => void) => void;
 };
 
 export type ServerToClient = {
   welcome: (data: { pseudo: string; rooms: string[] }) => void;
   "room:members": (data: { room: string; members: string[] }) => void;
   rooms: (rooms: string[]) => void;
+  "poll:opened": (state: PollState) => void;
   "poll:closed": (state: PollState) => void;
+  "poll:results": (state: PollState) => void;
 };
 
 export type SocketData = {
