@@ -9,6 +9,7 @@ export type ClientToServer = {
 export type ServerToClient = {
   welcome: (data: { pseudo: string; rooms: string[] }) => void;
   "room:members": (data: { room: string; members: string[] }) => void;
+  rooms: (rooms: string[]) => void;
 };
 
 export type SocketData = {

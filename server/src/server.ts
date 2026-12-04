@@ -3,6 +3,7 @@ import cors from "cors";
 import { Server } from "socket.io";
 import type { ClientToServer, ServerToClient, SocketData } from "./events.js";
 import { registerParticipants } from "./participants.js";
+import { registerAnimateur } from "./animateur.js";
 
 const app = express();
 app.use(cors());
@@ -20,3 +21,4 @@ export const io = new Server<ClientToServer, ServerToClient, Record<string, neve
 });
 
 registerParticipants(io);
+registerAnimateur(io);
