@@ -51,6 +51,8 @@ function afficher({ poll, results }) {
   zone.append(titre, liste);
 }
 
+socket.on("poll:results", afficher);
+
 function message(reply, succes) {
   $("message").className = reply.ok ? "succes" : "erreur";
   $("message").textContent = reply.ok ? succes : `Refusé : ${reply.error}`;

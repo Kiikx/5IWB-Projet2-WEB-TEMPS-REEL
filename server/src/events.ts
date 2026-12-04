@@ -33,6 +33,7 @@ export type ServerToClient = {
   rooms: (rooms: string[]) => void;
   "poll:opened": (state: PollState) => void;
   "poll:closed": (state: PollState) => void;
+  "poll:results": (state: PollState) => void;
 };
 
 export type SocketData = {

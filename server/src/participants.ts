@@ -1,6 +1,6 @@
 import type { AppServer } from "./events.js";
 import type { Participant } from "./types.js";
-import { checkVote, findOpenPoll, resultsOf, votes } from "./polls.js";
+import { checkVote, findOpenPoll, findPoll, resultsOf, votes } from "./polls.js";
 
 export const ROOMS = ["Amphi", "Salle 1", "Salle 2"];
 export const participants = new Map<string, Participant>();
@@ -66,6 +66,12 @@ export function registerParticipants(io: AppServer) {
       }
       votes.push({ pollId: input.pollId, pseudo: participant.pseudo, choice: input.choice });
       ack({ ok: true });
+      const poll = findPoll(input.pollId);
+      if (poll) {
+        const state = { poll, results: resultsOf(poll) };
+        io.to(poll.room).emit("poll:results", state);
+        io.of("/animateur").emit("poll:results", state);
+      }
     });
 
     socket.on("disconnect", () => {
