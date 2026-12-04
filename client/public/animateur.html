@@ -9,6 +9,38 @@
 <body>
   <h1>Espace animateur</h1>
   <p><a href="/">Espace participant</a></p>
+
+  <section id="connexion">
+    <h2>Connexion</h2>
+    <form id="form-token">
+      <input id="token" type="password" placeholder="Token animateur">
+      <button>Se connecter</button>
+    </form>
+    <p id="erreur-connexion" class="erreur"></p>
+  </section>
+
+  <section id="espace" class="cache">
+    <h2>Gérer un sondage</h2>
+    <p>
+      <label>Salle <select id="salle"></select></label>
+    </p>
+    <form id="form-sondage">
+      <p><input id="question" placeholder="Question"></p>
+      <p>
+        <input class="choix" placeholder="Choix 1">
+        <input class="choix" placeholder="Choix 2">
+        <input class="choix" placeholder="Choix 3">
+        <input class="choix" placeholder="Choix 4">
+      </p>
+      <button>Ouvrir le sondage</button>
+    </form>
+    <p><button id="clore">Clore le sondage de la salle</button></p>
+    <p id="message"></p>
+
+    <h2>Sondages par salle</h2>
+    <div id="sondages"></div>
+  </section>
+
   <script src="/config.js"></script>
   <script src="http://localhost:3001/socket.io/socket.io.js"></script>
   <script src="/animateur.js"></script>
