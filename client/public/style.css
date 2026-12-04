@@ -1,0 +1,29 @@
+body {
+  font-family: sans-serif;
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+section {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.erreur {
+  color: #b00020;
+}
+
+.succes {
+  color: #1b7a1b;
+}
+
+.cache {
+  display: none;
+}
+
+button {
+  margin: 0.2rem;
+}
